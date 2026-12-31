@@ -908,3 +908,15 @@ ${fig("guggenheim-map", "Key Guggenheim locations in New York City across time. 
 <h2>Using the drawings</h2><p>Drawings are by Samanta X. Zhuang unless a caption says otherwise. Please ask before using one.</p>
 <h2>Contact</h2><p>Instagram: ${ext("https://www.instagram.com/samantatlasz", "@samantatlasz")}</p>` },
 ];
+/* THE ORDER OF THE ESSAYS. Move a line to move an essay. */
+const ESSAY_ORDER = [
+  "housing",              // Law, labor, and longevity
+  "pop-up",               // Enabling pop-up environment
+  "superkilen",
+  "home-in-the-park",
+  "guggenheim-alchemy",
+  "berkeley",
+  "koolhaas",
+  "quattrocento",
+];
+PAGES.sort((a, b) => ((ESSAY_ORDER.indexOf(a.id) + 1) || 99) - ((ESSAY_ORDER.indexOf(b.id) + 1) || 99));
