@@ -1018,6 +1018,8 @@ document.addEventListener("click", e => {
 document.head.append(Object.assign(document.createElement("style"), { textContent: `
 ::selection { background: ${HIGHLIGHT}; color: #000 }
 header [aria-current], .side [aria-current], .big-list a.on, .big-list a:hover { color: #000; text-decoration: none; background: linear-gradient(${HIGHLIGHT}, ${HIGHLIGHT}) center / 100% 1.25em no-repeat }
+.intro a[href="#portfolio"], .intro a[href="#writing"], .intro a[href="#library"] { color: #000; text-decoration: none; background: linear-gradient(${HIGHLIGHT}, ${HIGHLIGHT}) center / 100% 1.25em no-repeat }
+.intro a:hover { text-decoration: underline }
 .big-list a { display: table }
 .big-list a.on, .big-list a:hover { background-size: 100% calc(100% - 4px) }
 .side [aria-current], .pf .side [aria-current] { background-size: 100% 100%; background-clip: content-box; background-origin: content-box; padding-block: 11px }
