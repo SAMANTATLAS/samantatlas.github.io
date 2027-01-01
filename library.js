@@ -1,6 +1,3 @@
-/* THE LIBRARY. One line is one row of the table on the Library page:
-   ["Title | subtitle or journal", "Author", "Book, Article or Website", "Subjects, with commas", year, "link"]
-   The part after | shows in gray. Leave "" for anything you don't know. The order here does not matter. */
 const LIBRARY = [
 ["A Cultural History of Gardens | Six volumes", "Leslie, Michael; Hunt, John Dixon (eds.)", "Book", "Landscape, History & theory", 2013, ""],
 ["A Foray into the Worlds of Animals and Humans", "von Uexküll, Jakob", "Book", "History & theory", "", ""],
@@ -155,7 +152,6 @@ const LIBRARY = [
 ["Wildflowers of Illinois Woodlands", "Runkel, Sylvan T.", "Book", "Plants & horticulture", 1994, ""],
 ["Zoomland | Exploring Scale in Digital History and Humanities", "Armaselu, Florentina; Fickers, Andreas (eds.)", "Book", "History & theory, Drawing & representation, Media & data", 2024, "https://doi.org/10.1515/9783111317779"],
 
-/* Websites */
 ["Augustan Rome", "Favro, Diane; UCLA", "Website", "Architecture, Urbanism, Media & data", "", "https://humtech.ucla.edu/project/augustan-rome/"],
 ["CATASTO", "Atkinson, Niall; Caswell, Carmen", "Website", "Urbanism, History & theory, Media & data", "", "https://voices.uchicago.edu/ochre/project/florentine-catasto-of-1427/"],
 ["Catnaps", "Lockerbie, John", "Website", "Architecture, Urbanism, Landscape, History & theory", "", "https://catnaps.org/"],

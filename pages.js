@@ -1,7 +1,3 @@
-/* EVERY PAGE OF THE BLOG IS IN THIS FILE. See "How to edit your blog" in the same folder.
-   Find a page by searching for its title. Change only the words, and leave the marks around them:
-   { } [ ] ` " < > and the commas. Save a copy of this file before you start.
-   A portfolio page also has meta (the quiet line) and slides (image name, caption, and "spread" for the open-book look). */
 const SECTIONS = [
   ["hill-towns", "From the book", ""],
   ["essays", "Essays", ""],
@@ -9,12 +5,9 @@ const SECTIONS = [
   ["portfolio", "Portfolio", ""],
 ];
 const fig = (src, cap, wide) => `<figure${wide ? ' class="wide"' : ""}><img src="img/${src}.jpg" alt="${cap.replace(/<[^>]+>/g, "").replace(/"/g, "&quot;")}"><figcaption>${cap}</figcaption></figure>`;
-const need = t => `<p class="need">${t}</p>`;   // bold red: something only you can add
+const need = t => `<p class="need">${t}</p>`;
 const ext = (u, t) => `<a href="${u}">${t}</a>`;
 
-/* THE HOME PAGE is made from this list: theme, one line about it, projects, writing, and things to read.
-   To move something, move its id. The Writing tab, the Portfolio tab and the site map fill themselves from the pages below. */
-/* THE PICTURES ON THE FIRST PAGE, from top to bottom: [["first picture", "next one to the right", ...], "page id"]. Swap, remove or add names as you like. */
 const FEATURED = [
 [["book3d-1", "la-mountain-2", "la-mountain-3", "book-spreads"], "p-mountaintecture"],
 [["gazshadow-1", "la-gaz-4", "la-gaz-3", "la-gaz-5"], "p-gazometro"],
@@ -51,29 +44,27 @@ const THEMES = [
     ["p-stoa", "p-sketchbook"], ["koolhaas", "library"],
     [ext("https://wordsinspace.net", "Words in Space"), ext("https://socks-studio.com", "Socks"), ext("https://catnaps.org/", "Catnaps")]],
 ];
-/* THE ORDER OF THE PORTFOLIO. Move a line to move a project. The first three are pinned, then newest to oldest.
-   A project that is not in this list shows at the end. */
 const PORTFOLIO_ORDER = [
-  "p-villa-brasini",      // pinned
-  "p-gazometro",          // pinned
-  "p-mountaintecture",    // pinned
-  "p-guna-yala",          // spring 2025
-  "p-gentle-monument",    // fall 2024
-  "p-midland-ring",       // spring 2023
-  "p-mirroring-stage",    // January 2023
-  "p-shifting-sand",      // fall 2022
-  "p-festina-lente",      // spring 2022
-  "p-stanze",             // fall 2021
-  "p-hypodendro",         // fall 2021
-  "p-stoa",               // 2020 to 2021
-  "p-grand-haven",        // fall 2020
-  "p-moroccan-bath",      // spring 2020
-  "p-hemingway",          // fall 2019
+  "p-villa-brasini",
+  "p-gazometro",
+  "p-mountaintecture",
+  "p-guna-yala",
+  "p-gentle-monument",
+  "p-midland-ring",
+  "p-mirroring-stage",
+  "p-shifting-sand",
+  "p-festina-lente",
+  "p-stanze",
+  "p-hypodendro",
+  "p-stoa",
+  "p-grand-haven",
+  "p-moroccan-bath",
+  "p-hemingway",
   "p-mondrian",           
-  "p-celimontana",        // fall 2018
-  "p-guizhou",            // summer 2018
-  "p-massimo",            // spring 2018
-  "p-bookcafe",           // spring 2017
+  "p-celimontana",
+  "p-guizhou",
+  "p-massimo",
+  "p-bookcafe",
   "p-sketchbook",
 ];
 
@@ -908,10 +899,9 @@ ${fig("guggenheim-map", "Key Guggenheim locations in New York City across time. 
 <h2>Using the drawings</h2><p>Drawings are by Samanta X. Zhuang unless a caption says otherwise. Please ask before using one.</p>
 <h2>Contact</h2><p>Instagram: ${ext("https://www.instagram.com/samantatlasz", "@samantatlasz")}</p>` },
 ];
-/* THE ORDER OF THE ESSAYS. Move a line to move an essay. */
 const ESSAY_ORDER = [
-  "housing",              // Law, labor, and longevity
-  "pop-up",               // Enabling pop-up environment
+  "housing",
+  "pop-up",
   "superkilen",
   "home-in-the-park",
   "guggenheim-alchemy",
@@ -920,7 +910,6 @@ const ESSAY_ORDER = [
   "quattrocento",
 ];
 PAGES.sort((a, b) => ((ESSAY_ORDER.indexOf(a.id) + 1) || 99) - ((ESSAY_ORDER.indexOf(b.id) + 1) || 99));
-/* PAGES THAT LOOK LIKE AN OPEN BOOK. Add or remove a picture name. */
 const BOOK_PAGES = [
   "la-brasini-2",
   "la-sand-2", "la-sand-3",
@@ -932,20 +921,23 @@ const BOOK_PAGES = [
   "la-haven-3",
 ];
 PAGES.forEach(p => (p.slides || []).forEach(s => { if (BOOK_PAGES.includes(s[0])) s[2] = "spread"; }));
-/* FULL PORTFOLIO PAGES. Left: the picture alone. Right: its whole page, shown as an open book. */
 const FULL_PAGES = {
   "villabrasini-painting": "villabrasini-page",
   "bath-section": "bath-page",
   "bookcafe-section": "bookcafe-page",
 };
 PAGES.forEach(p => (p.slides || []).forEach(s => { if (FULL_PAGES[s[0]]) { s[0] = FULL_PAGES[s[0]]; s[2] = "spread"; } }));
-/* THE GAZOMETRO IN FILM, PHOTOGRAPHY AND PAINTING. Second page of the Gazometro project. */
+
 PAGES.find(p => p.id === "p-gazometro").slides.splice(1, 0, ["la-gaz-film",
   "Axon diagrams, and images of the Gazometro area by others. Films: 1 Le fate ignoranti, Ferzan Özpetek, 2001; 2 L’amore in città, several directors, 1953; 7 Accattone, Pier Paolo Pasolini, 1961. Photographs: 3 Mercati Generali, agroalimroma.it; 4 Centrale Montemartini, by Lalupa, Wikimedia Commons, CC BY 2.5 (creativecommons.org/licenses/by/2.5), cropped and changed to black and white; 5 and 6 Magazzini Generali, from Giuseppe Stemperini. Paintings: 8 Roberto Melli, 1938; 9 Renzo Vespignani, 1946.",
   "spread"]);
-/* MOUNTAINTECTURE. The three spreads at the same size, and the overview of the book on a row of its own. */
+
 PAGES.find(p => p.id === "p-mountaintecture").slides.forEach(s => {
   if (s[0] === "la-mountain-2") { s[0] = "la-mountain-page"; s[2] = "spread"; }
   if (s[0] === "book-spreads") s[2] = "row";
 });
+
 PAGES.find(p => p.id === "p-mountaintecture").meta.push("Supported by the Hart Howerton Travel Research Fellowship");
+
+PAGES.find(p => p.id === "about").body = PAGES.find(p => p.id === "about").body.replace("a landscape designer and researcher", "a designer and researcher");
+PAGES.find(p => p.id === "p-mountaintecture").body += `<p><a href="https://samantazxy.notion.site/Representing-the-Mountaintecture-of-Tuscan-Hilltowns-5475fd0b9d68495fba7e84dc0e98240f">Research page on Notion</a></p>`;
