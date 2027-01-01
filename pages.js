@@ -947,6 +947,99 @@ GUNA.cover = "guna-sea";
 [["panama-15", "panama-16", "Future: sea and shore, with notes."], ["panama-18", "panama-19", "Future: island, with notes."], ["panama-21", "panama-22", "Future: forest, with notes."]].forEach(([after, name, text]) => GUNA.slides.splice(GUNA.slides.findIndex(s => s[0] === after) + 1, 0, [name, text]));
 FEATURED.splice(3, 0, [["guna-sea-land", "guna-island", "guna-forest"], "p-guna-yala"]);
 const DOT = "#f8ae1b", HIGHLIGHT = "#f8ae1b";
+const big = document.createElement("dialog");
+let pics = [], at = 0, fromShow = false;
+document.head.append(Object.assign(document.createElement("style"), { textContent: `
+.cols button, .show:not(.in) .frame { cursor: zoom-in }
+.full { position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: #fff; color: #000; cursor: zoom-out; overflow: hidden }
+.full img { display: block; width: 100%; height: calc(100% - 44px); object-fit: contain }
+.full p { height: 44px; max-width: none; margin: 0; padding: 0 16px; display: flex; gap: 14px; align-items: center; justify-content: center; font-size: 14.5px; line-height: 1.2 }
+@media (max-width: 820px) { .full .ar { top: auto; bottom: 0; background: none; box-shadow: none } .full p { padding: 0 60px } }
+html:has(.full[open]) { overflow: hidden }` }));
+const look = i => {
+  
+at = (i + pics.length) % pics.length;
+  
+const [name, text] = pics[at];
+  
+big.querySelector("img").src = `img/pf-${name}.jpg`;
+  
+big.querySelector("img").alt = big.querySelector("span").textContent = text;
+  
+big.querySelector("b").textContent = pics.length > 1 ? `${at + 1} / ${pics.length}` : "";
+};
+const open = i => {
+  
+pics = PAGES.find(p => p.id === location.hash.slice(1)).slides;
+  
+big.className = "full";
+  
+big.innerHTML = `<img alt=""><p><span></span><b style="font-weight:400;white-space:nowrap"></b></p>`;
+  
+document.querySelectorAll(".show .ar").forEach(a => {
+    
+const arrow = a.cloneNode(true);
+    
+arrow.removeAttribute("style");
+    
+arrow.removeAttribute("data-d");
+    
+big.append(arrow);
+  
+});
+  
+document.body.append(big);
+  
+look(i);
+  
+big.showModal();
+  
+big.focus();
+  
+history.pushState({ big: true }, "");
+  
+if (!matchMedia("(prefers-reduced-motion:reduce)").matches) big.animate([{ transform: "scale(.94)", opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 200, easing: "ease-out" });
+};
+big.tabIndex = -1;
+big.addEventListener("click", e => {
+  
+const arrow = e.target.closest(".ar");
+  
+arrow ? look(at + +arrow.dataset.s) : big.close();
+});
+big.addEventListener("keydown", e => {
+  
+const step = { ArrowLeft: -1, ArrowRight: 1 }[e.key];
+  
+if (step) look(at + step);
+});
+big.addEventListener("close", () => {
+  
+if (fromShow && document.querySelector(`.cols [data-i="${at}"]`)) {
+    
+const y = scrollY;
+    
+document.querySelector(`.cols [data-i="${at}"]`).click();
+    
+scrollTo({ top: y, behavior: "instant" });
+  
+}
+  
+if (history.state?.big) history.back();
+});
+window.addEventListener("popstate", () => { if (big.open && !history.state?.big) big.close(); });
+document.addEventListener("click", e => {
+  
+const small = e.target.closest(".cols button[data-i]"), frame = e.target.closest(".show:not(.in) .frame");
+  
+if (!e.isTrusted || !small && !frame) return;
+  
+e.stopPropagation();
+  
+fromShow = !small;
+  
+open(small ? +small.dataset.i : (parseInt(document.getElementById("num")?.textContent) || 1) - 1);
+}, true);
 document.head.append(Object.assign(document.createElement("style"), { textContent: `::selection{background:${HIGHLIGHT};color:#000}` }));
 document.addEventListener("click", e => {
   
@@ -956,13 +1049,21 @@ const dot = document.createElement("div"), size = 44;
   
 dot.style.cssText = `position:fixed;z-index:99;pointer-events:none;left:${e.clientX - size / 2}px;top:${e.clientY - size / 2}px;width:${size}px;height:${size}px;border-radius:50%;background:radial-gradient(circle closest-side,${DOT} 45%,${DOT}99 62%,${DOT}33 82%,transparent)`;
   
-document.body.append(dot);
+(big.open ? big : document.body).append(dot);
   
 const still = matchMedia("(prefers-reduced-motion:reduce)").matches;
   
 dot.animate([{ transform: still ? "none" : "scale(.3)", opacity: 1 }, { transform: still ? "none" : "scale(1)", opacity: 1, offset: .35 }, { transform: still ? "none" : "scale(1.25)", opacity: 0 }], { duration: 650, easing: "ease-out" }).onfinish = () => dot.remove();
 }, true);
 const turn = (target, step) => {
+  
+if (big.open) {
+    
+if (step && pics.length > 1) look(at + step);
+    
+return true;
+  
+}
   
 const show = target.closest(".show");
   
@@ -997,7 +1098,7 @@ let finger = null;
 document.addEventListener("touchstart", e => { finger = e.touches.length === 1 ? e.touches[0] : null; }, { passive: true });
 document.addEventListener("touchend", e => {
   
-if (!finger) return;
+if (!finger || visualViewport.scale > 1.05) return;
   
 const x = e.changedTouches[0].clientX - finger.clientX, y = e.changedTouches[0].clientY - finger.clientY;
   
