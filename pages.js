@@ -940,4 +940,4 @@ PAGES.find(p => p.id === "p-mountaintecture").slides.forEach(s => {
 PAGES.find(p => p.id === "p-mountaintecture").meta.push("Supported by the Hart Howerton Travel Research Fellowship");
 
 PAGES.find(p => p.id === "about").body = PAGES.find(p => p.id === "about").body.replace("a landscape designer and researcher", "a designer and researcher");
-" style="color:inherit;font-weight:600">Representing the Mountaintecture of Tuscan Hilltowns Wunderkammer</a></p>`;
+PAGES.find(p => p.id === "p-mountaintecture").body += `<p><a href="https://samantazxy.notion.site/Representing-the-Mountaintecture-of-Tuscan-Hilltowns-5475fd0b9d68495fba7e84dc0e98240f" style="color:inherit;font-weight:600">Representing the Mountaintecture of Tuscan Hilltowns Wunderkammer</a></p>`;
