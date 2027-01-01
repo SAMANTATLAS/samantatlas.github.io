@@ -12,7 +12,7 @@ const FEATURED = [
 [["book3d-1", "la-mountain-2", "la-mountain-3", "book-spreads"], "p-mountaintecture"],
 [["gazshadow-1", "la-gaz-4", "la-gaz-3", "la-gaz-5"], "p-gazometro"],
 [["gentle-1", "rn-hall", "rn-garden", "rn-soccer", "gentle-view-2", "rn-library"], "p-gentle-monument"],
-[["villabrasini-painting", "la-brasini-2", "la-brasini-3"], "p-villa-brasini"],
+[["brasini-square", "villabrasini-painting", "la-brasini-2", "la-brasini-3"], "p-villa-brasini"],
 [["sand-large", "la-sand-2", "la-sand-3"], "p-shifting-sand"],
 [["festina-model", "la-festina-3", "la-festina-4"], "p-festina-lente"],
 [["celi-section", "la-celi-2", "la-celi-3"], "p-celimontana"]
@@ -726,7 +726,7 @@ ${fig("guggenheim-map", "Key Guggenheim locations in New York City across time. 
 <h2>Notes</h2><ol class="notes"><li>Richard Forman, “Part 1: Landscapes and Regions,” in Land Mosaics: The Ecology of Landscapes and Regions (Cambridge: Cambridge University Press, 1995), 3.</li><li>Sonja Dümpelmann, “Conserving the Land,” in Flights of Imagination: Aviation, Landscape, Design (Charlottesville: University of Virginia Press, 2014), 218.</li><li>Forman, Land Mosaics, 20.</li><li>Forman, Land Mosaics, 6.</li><li>Forman, Land Mosaics, 7.</li><li>Forman, Land Mosaics, 4.</li><li>Forman, Land Mosaics, 13.</li><li>Forman, Land Mosaics, 10.</li><li>Forman, Land Mosaics, 13.</li><li>Forman, Land Mosaics, 13.</li><li>Forman, Land Mosaics, 19–20.</li><li>Forman, Land Mosaics, 22.</li><li>Forman, Land Mosaics, 14.</li></ol>` },
 
 { id: "p-villa-brasini", sec: "portfolio", title: "Villa Brasini", status: "own", src: "Portfolio text", meta: ["January to May 2019, Celio, Rome", "Design Studio IV, individual", "Instructor: Selena Anders"], see: [],
-  cover: "villabrasini-painting",
+  cover: "brasini-square",
   slides: [["la-brasini-1", "Sketch study, and section AA’.", "spread"], ["la-brasini-2", "Master plan. Watercolor."], ["la-brasini-3", "Plans.", "spread"], ["villabrasini-painting", "Elevation. Watercolor."], ["la-brasini-4", "Site plan, and botanical plan with its species.", "spread"]],
   body: `<p><i>A villa complex with a museum, a restaurant, a dance floor, and various gardens in neo-baroque style, paying tribute to the architect Armando Brasini.</i></p>
 <p>Located on the Celio Hill, Rome, the site is dominated by three major axes: the view towards the Colosseum, the view towards the Campidoglio Hill, and the pathway leading to the entrance to the Celio Hill from Via di San Gregorio. The villa is programmed for the display of work and life of Armando Brasini. The collection includes sculptures, large paintings, and short documentaries.</p>
