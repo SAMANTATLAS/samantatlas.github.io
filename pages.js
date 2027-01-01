@@ -920,3 +920,15 @@ const ESSAY_ORDER = [
   "quattrocento",
 ];
 PAGES.sort((a, b) => ((ESSAY_ORDER.indexOf(a.id) + 1) || 99) - ((ESSAY_ORDER.indexOf(b.id) + 1) || 99));
+/* PAGES THAT LOOK LIKE AN OPEN BOOK. Add or remove a picture name. */
+const BOOK_PAGES = [
+  "la-brasini-2",
+  "la-sand-2", "la-sand-3",
+  "la-festina-2", "la-festina-3", "la-festina-4", "la-festina-5",
+  "la-celi-2", "la-celi-3",
+  "bookcafe-2", "bookcafe-section",
+  "bath-section", "bath-4",
+  "stoacontents",
+  "la-haven-3",
+];
+PAGES.forEach(p => (p.slides || []).forEach(s => { if (BOOK_PAGES.includes(s[0])) s[2] = "spread"; }));
