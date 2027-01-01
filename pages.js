@@ -755,7 +755,7 @@ ${fig("guggenheim-map", "Key Guggenheim locations in New York City across time. 
   body: `<p>The gable roof is a familiar form, shaping a distinct relationship between building and field. Its short facade acts as a visual marker, a punctuation in the horizontal expanse, while the long facade serves as a permeable connector between two fields.</p>
 <p>This duality informs the project, which draws from two Milanese precedents: the Broletto and Chiesa di San Gabriele Arcangelo. The Broletto, a modest civic structure, divides its functions vertically with the colonnade on ground level serving as a gathering space. Chiesa di San Gabriele Arcangelo merges sacred presence with a rural setting, using a bold gable roof as an entrance.</p>
 <p>Building on these principles, the project consists of two gabled houses connected by a shared communal space. The small house hosts the soccer players, while the bigger house serves as a community library. The two houses are connected by a third house to host the collective life in Gallaratese, where public and private realms meet under a shared roof.</p>
-<p class="st" style="white-space:normal">People in the library, garden, soccer field, coffee bar, hallway, and gym views adapted from drawings by <a href="https://www.dimensions.com">Dimensions.com</a>. Trees in the garden and soccer field views: <a href="https://meye.dk">Meye</a>.</p>` },
+<p class="st" style="white-space:normal">People in the road, library, garden, soccer field, coffee bar, hallway, and gym views adapted from drawings by <a href="https://www.dimensions.com">Dimensions.com</a>. Trees in the road, garden, and soccer field views: <a href="https://meye.dk">Meye</a>.</p>` },
 { id: "p-guna-yala", sec: "portfolio", title: "Guna Yala × ex-Panama Canal Zone", status: "own", src: "Project text", meta: ["Spring 2025, Panama", "Option Studio, Harvard GSD, individual", "Instructor: Anita Berrizbeitia"], see: ["p-shifting-sand"],
   slides: [["panama-02", "Fort San Lorenzo, Fort Sherman, Nuevo Cartí and Cartí Sugtupu."], ["panama-09", "Migration of the Guna people."], ["panama-15", "Future: sea and shore."], ["panama-17", "Future: the people of the sea and shore. Names and stories are fictional."], ["panama-18", "Future: island."], ["panama-20", "Future: the people of the island. Names and stories are fictional."], ["panama-21", "Future: forest."], ["panama-23", "Future: the people of the forest. Names and stories are fictional."], ["panama-26", "Site 1, Limón Bay breakwater, act 1."], ["panama-27", "Site 1, act 2."], ["panama-28", "Site 1, act 3."], ["panama-31", "Site 2, act 1."], ["panama-32", "Site 2, act 2."], ["panama-33", "Site 2, act 3."], ["panama-35", "Non-site 1."], ["panama-37", "Non-site 2."]],
   body: `<p><i>Challenging the Postmodern Binary Legacy of the Panama Canal: A Choreography of Retreat and Regrowth by the Guna Yala Navigating an Empire of Extraction, Control, and Ruins</i></p>
@@ -946,7 +946,16 @@ const GUNA = PAGES.find(p => p.id === "p-guna-yala");
 GUNA.cover = "guna-sea";
 [["panama-15", "panama-16", "Future: sea and shore, with notes."], ["panama-18", "panama-19", "Future: island, with notes."], ["panama-21", "panama-22", "Future: forest, with notes."]].forEach(([after, name, text]) => GUNA.slides.splice(GUNA.slides.findIndex(s => s[0] === after) + 1, 0, [name, text]));
 FEATURED.splice(3, 0, [["guna-sea-land", "guna-island", "guna-forest"], "p-guna-yala"]);
+
 const DOT = "#f8ae1b", HIGHLIGHT = "#f8ae1b";
+
+const pointer = d => `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke-linecap="square"><path d="${d}" stroke="#fff" stroke-width="4.6"/><path d="${d}" stroke="#000" stroke-width="3.2"/></svg>`)}") 18 18, pointer`;
+document.head.append(Object.assign(document.createElement("style"), { textContent: `
+.lay .ar, .lay .ar[data-s="1"] { top: 0; left: 0; right: auto; width: 20%; height: calc(100% - 44px); border-radius: 0; background: none; box-shadow: none; cursor: ${pointer("M15.5 4.5 8 12l7.5 7.5")} }
+.lay .ar[data-s="1"] { left: auto; right: 0; cursor: ${pointer("M8.5 4.5 16 12l-7.5 7.5")} }
+.lay .ar svg { display: none }
+@media (hover: none), (max-width: 820px) { .lay .ar, .lay .ar[data-s="1"] { display: none } }` }));
+
 const big = document.createElement("dialog");
 let pics = [], at = 0, fromShow = false;
 document.head.append(Object.assign(document.createElement("style"), { textContent: `
@@ -957,160 +966,108 @@ document.head.append(Object.assign(document.createElement("style"), { textConten
 @media (max-width: 820px) { .full .ar { top: auto; bottom: 0; background: none; box-shadow: none } .full p { padding: 0 60px } }
 html:has(.full[open]) { overflow: hidden }` }));
 const look = i => {
-  
-at = (i + pics.length) % pics.length;
-  
-const [name, text] = pics[at];
-  
-big.querySelector("img").src = `img/pf-${name}.jpg`;
-  
-big.querySelector("img").alt = big.querySelector("span").textContent = text;
-  
-big.querySelector("b").textContent = pics.length > 1 ? `${at + 1} / ${pics.length}` : "";
+  at = (i + pics.length) % pics.length;
+  const [name, text] = pics[at];
+  big.querySelector("img").src = `img/pf-${name}.jpg`;
+  big.querySelector("img").alt = big.querySelector("span").textContent = text;
+  big.querySelector("b").textContent = pics.length > 1 ? `${at + 1} / ${pics.length}` : "";
 };
 const open = i => {
-  
-pics = PAGES.find(p => p.id === location.hash.slice(1)).slides;
-  
-big.className = "full";
-  
-big.innerHTML = `<img alt=""><p><span></span><b style="font-weight:400;white-space:nowrap"></b></p>`;
-  
-document.querySelectorAll(".show .ar").forEach(a => {
-    
-const arrow = a.cloneNode(true);
-    
-arrow.removeAttribute("style");
-    
-arrow.removeAttribute("data-d");
-    
-big.append(arrow);
-  
-});
-  
-document.body.append(big);
-  
-look(i);
-  
-big.showModal();
-  
-big.focus();
-  
-history.pushState({ big: true }, "");
-  
-if (!matchMedia("(prefers-reduced-motion:reduce)").matches) big.animate([{ transform: "scale(.94)", opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 200, easing: "ease-out" });
+  pics = PAGES.find(p => p.id === location.hash.slice(1)).slides;
+  big.className = "full";
+  big.innerHTML = `<img alt=""><p><span></span><b style="font-weight:400;white-space:nowrap"></b></p>`;
+  document.querySelectorAll(".show .ar").forEach(a => {
+    const arrow = a.cloneNode(true);
+    arrow.removeAttribute("style");
+    arrow.removeAttribute("data-d");
+    big.append(arrow);
+  });
+  document.body.append(big);
+  look(i);
+  big.showModal();
+  big.focus();
+  history.pushState({ big: true }, "");
+  if (!matchMedia("(prefers-reduced-motion:reduce)").matches) big.animate([{ transform: "scale(.94)", opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 200, easing: "ease-out" });
 };
 big.tabIndex = -1;
 big.addEventListener("click", e => {
-  
-const arrow = e.target.closest(".ar");
-  
-arrow ? look(at + +arrow.dataset.s) : big.close();
+  const arrow = e.target.closest(".ar");
+  arrow ? look(at + +arrow.dataset.s) : big.close();
 });
 big.addEventListener("keydown", e => {
-  
-const step = { ArrowLeft: -1, ArrowRight: 1 }[e.key];
-  
-if (step) look(at + step);
+  const step = { ArrowLeft: -1, ArrowRight: 1 }[e.key];
+  if (step) look(at + step);
 });
 big.addEventListener("close", () => {
-  
-if (fromShow && document.querySelector(`.cols [data-i="${at}"]`)) {
-    
-const y = scrollY;
-    
-document.querySelector(`.cols [data-i="${at}"]`).click();
-    
-scrollTo({ top: y, behavior: "instant" });
-  
-}
-  
-if (history.state?.big) history.back();
+  if (fromShow && document.querySelector(`.cols [data-i="${at}"]`)) {
+    const y = scrollY;
+    document.querySelector(`.cols [data-i="${at}"]`).click();
+    scrollTo({ top: y, behavior: "instant" });
+  }
+  if (history.state?.big) history.back();
 });
 window.addEventListener("popstate", () => { if (big.open && !history.state?.big) big.close(); });
 document.addEventListener("click", e => {
-  
-const small = e.target.closest(".cols button[data-i]"), frame = e.target.closest(".show:not(.in) .frame");
-  
-if (!e.isTrusted || !small && !frame) return;
-  
-e.stopPropagation();
-  
-fromShow = !small;
-  
-open(small ? +small.dataset.i : (parseInt(document.getElementById("num")?.textContent) || 1) - 1);
+  const small = e.target.closest(".cols button[data-i]"), frame = e.target.closest(".show:not(.in) .frame");
+  if (!e.isTrusted || !small && !frame) return;
+  e.stopPropagation();
+  fromShow = !small;
+  open(small ? +small.dataset.i : (parseInt(document.getElementById("num")?.textContent) || 1) - 1);
 }, true);
-document.head.append(Object.assign(document.createElement("style"), { textContent: `::selection{background:${HIGHLIGHT};color:#000}` }));
+
+document.head.append(Object.assign(document.createElement("style"), { textContent: `
+::selection { background: ${HIGHLIGHT}; color: #000 }
+header [aria-current], .side [aria-current], .big-list a.on, .big-list a:hover { color: #000; text-decoration: none; background: linear-gradient(${HIGHLIGHT}, ${HIGHLIGHT}) center / 100% 1.25em no-repeat }
+.big-list a { display: table }
+.big-list a.on, .big-list a:hover { background-size: 100% calc(100% - 4px) }
+.side [aria-current], .pf .side [aria-current] { background-size: 100% 100%; background-clip: content-box; background-origin: content-box; padding-block: 11px }
+@media (min-width: 821px) { .pf .side [aria-current] { padding-block: 3px } }` }));
 document.addEventListener("click", e => {
-  
-if (!e.detail) return;
-  
-const dot = document.createElement("div"), size = 44;
-  
-dot.style.cssText = `position:fixed;z-index:99;pointer-events:none;left:${e.clientX - size / 2}px;top:${e.clientY - size / 2}px;width:${size}px;height:${size}px;border-radius:50%;background:radial-gradient(circle closest-side,${DOT} 45%,${DOT}99 62%,${DOT}33 82%,transparent)`;
-  
-(big.open ? big : document.body).append(dot);
-  
-const still = matchMedia("(prefers-reduced-motion:reduce)").matches;
-  
-dot.animate([{ transform: still ? "none" : "scale(.3)", opacity: 1 }, { transform: still ? "none" : "scale(1)", opacity: 1, offset: .35 }, { transform: still ? "none" : "scale(1.25)", opacity: 0 }], { duration: 650, easing: "ease-out" }).onfinish = () => dot.remove();
+  if (!e.detail) return;
+  const dot = document.createElement("div"), size = 44;
+  dot.style.cssText = `position:fixed;z-index:99;pointer-events:none;left:${e.clientX - size / 2}px;top:${e.clientY - size / 2}px;width:${size}px;height:${size}px;border-radius:50%;background:radial-gradient(circle closest-side,${DOT} 45%,${DOT}99 62%,${DOT}33 82%,transparent)`;
+  (big.open ? big : document.body).append(dot);
+  const still = matchMedia("(prefers-reduced-motion:reduce)").matches;
+  dot.animate([{ transform: still ? "none" : "scale(.3)", opacity: 1 }, { transform: still ? "none" : "scale(1)", opacity: 1, offset: .35 }, { transform: still ? "none" : "scale(1.25)", opacity: 0 }], { duration: 650, easing: "ease-out" }).onfinish = () => dot.remove();
 }, true);
+
 const turn = (target, step) => {
-  
-if (big.open) {
-    
-if (step && pics.length > 1) look(at + step);
-    
-return true;
-  
-}
-  
-const show = target.closest(".show");
-  
-if (!show || !target.closest(".frame") || show.classList.contains("in")) return false;
-  
-const arrow = show.querySelector(`.ar[data-d="${step}"]`);
-  
-if (arrow && step) arrow.click();
-  
-return !!show.querySelector(".ar");
+  if (big.open) {
+    if (step && pics.length > 1) look(at + step);
+    return true;
+  }
+  const side = target.closest(".lay .ar");
+  if (side) {
+    if (step) side.parentElement.querySelector(`.ar[data-s="${step}"]`).click();
+    return true;
+  }
+  const show = target.closest(".show");
+  if (!show || !target.closest(".frame") || show.classList.contains("in")) return false;
+  const arrow = show.querySelector(`.ar[data-d="${step}"]`);
+  if (arrow && step) arrow.click();
+  return !!show.querySelector(".ar");
 };
 let sum = 0, last = 0, before = 0, turned = 0;
 document.addEventListener("wheel", e => {
-  
-const now = Date.now(), x = Math.abs(e.deltaX);
-  
-if (x <= Math.abs(e.deltaY) || !turn(e.target, 0)) return;
-  
-e.preventDefault();
-  
-if (now - last > 140 || turned && now - turned > 450 && x > before * 1.5 + 8) sum = turned = 0;
-  
-last = now; before = x;
-  
-if (turned) return;
-  
-sum += e.deltaX;
-  
-if (Math.abs(sum) > 50) { turned = now; turn(e.target, sum > 0 ? 1 : -1); }
+  const now = Date.now(), x = Math.abs(e.deltaX);
+  if (x <= Math.abs(e.deltaY) || !turn(e.target, 0)) return;
+  e.preventDefault();
+  if (now - last > 140 || turned && now - turned > 450 && x > before * 1.5 + 8) sum = turned = 0;
+  last = now; before = x;
+  if (turned) return;
+  sum += e.deltaX;
+  if (Math.abs(sum) > 50) { turned = now; turn(e.target, sum > 0 ? 1 : -1); }
 }, { passive: false });
 let finger = null;
 document.addEventListener("touchstart", e => { finger = e.touches.length === 1 ? e.touches[0] : null; }, { passive: true });
 document.addEventListener("touchend", e => {
-  
-if (!finger || visualViewport.scale > 1.05) return;
-  
-const x = e.changedTouches[0].clientX - finger.clientX, y = e.changedTouches[0].clientY - finger.clientY;
-  
-if (Math.abs(x) > 40 && Math.abs(x) > Math.abs(y) * 1.5) turn(finger.target, x < 0 ? 1 : -1);
-  
-finger = null;
+  if (!finger || visualViewport.scale > 1.05) return;
+  const x = e.changedTouches[0].clientX - finger.clientX, y = e.changedTouches[0].clientY - finger.clientY;
+  if (Math.abs(x) > 40 && Math.abs(x) > Math.abs(y) * 1.5) turn(finger.target, x < 0 ? 1 : -1);
+  finger = null;
 });
 document.addEventListener("click", e => {
-  
-const arrow = e.target.closest(".show .ar");
-  
-if (!arrow || matchMedia("(prefers-reduced-motion:reduce)").matches) return;
-  
-document.getElementById("wrap").animate([{ transform: `translateX(${arrow.dataset.d * 60}px)`, opacity: .2 }, { transform: "none", opacity: 1 }], { duration: 280, easing: "ease-out" });
+  const arrow = e.target.closest(".show .ar");
+  if (!arrow || matchMedia("(prefers-reduced-motion:reduce)").matches) return;
+  document.getElementById("wrap").animate([{ transform: `translateX(${arrow.dataset.d * 60}px)`, opacity: .2 }, { transform: "none", opacity: 1 }], { duration: 280, easing: "ease-out" });
 });
