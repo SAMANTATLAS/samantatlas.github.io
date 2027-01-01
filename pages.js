@@ -939,3 +939,7 @@ const FULL_PAGES = {
   "bookcafe-section": "bookcafe-page",
 };
 PAGES.forEach(p => (p.slides || []).forEach(s => { if (FULL_PAGES[s[0]]) { s[0] = FULL_PAGES[s[0]]; s[2] = "spread"; } }));
+/* THE GAZOMETRO IN FILM, PHOTOGRAPHY AND PAINTING. Second page of the Gazometro project. */
+PAGES.find(p => p.id === "p-gazometro").slides.splice(1, 0, ["la-gaz-film",
+  "Axon diagrams, and images of the Gazometro area by others. Films: 1 Le fate ignoranti, Ferzan Özpetek, 2001; 2 L’amore in città, several directors, 1953; 7 Accattone, Pier Paolo Pasolini, 1961. Photographs: 3 Mercati Generali, agroalimroma.it; 4 Centrale Montemartini, by Lalupa, Wikimedia Commons, CC BY 2.5 (creativecommons.org/licenses/by/2.5), cropped and changed to black and white; 5 and 6 Magazzini Generali, from Giuseppe Stemperini. Paintings: 8 Roberto Melli, 1938; 9 Renzo Vespignani, 1946.",
+  "spread"]);
