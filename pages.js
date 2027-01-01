@@ -940,4 +940,9 @@ PAGES.find(p => p.id === "p-mountaintecture").slides.forEach(s => {
 PAGES.find(p => p.id === "p-mountaintecture").meta.push("Supported by the Hart Howerton Travel Research Fellowship");
 
 PAGES.find(p => p.id === "about").body = PAGES.find(p => p.id === "about").body.replace("a landscape designer and researcher", "a designer and researcher");
-PAGES.find(p => p.id === "p-mountaintecture").body += `<p><a href="https://samantazxy.notion.site/Representing-the-Mountaintecture-of-Tuscan-Hilltowns-5475fd0b9d68495fba7e84dc0e98240f" style="color:inherit;font-weight:600">Representing the Mountaintecture of Tuscan Hilltowns Wunderkammer</a></p>`;
+PAGES.find(p => p.id === "p-mountaintecture").body = `<p><a href="https://samantazxy.notion.site/Representing-the-Mountaintecture-of-Tuscan-Hilltowns-5475fd0b9d68495fba7e84dc0e98240f" style="color:inherit;font-weight:600">Representing the Mountaintecture of Tuscan Hilltowns Wunderkammer</a></p>` + PAGES.find(p => p.id === "p-mountaintecture").body;
+
+const GUNA = PAGES.find(p => p.id === "p-guna-yala");
+GUNA.cover = "guna-sea";
+[["panama-15", "panama-16", "Future: sea and shore, with notes."], ["panama-18", "panama-19", "Future: island, with notes."], ["panama-21", "panama-22", "Future: forest, with notes."]].forEach(([after, name, text]) => GUNA.slides.splice(GUNA.slides.findIndex(s => s[0] === after) + 1, 0, [name, text]));
+FEATURED.splice(3, 0, [["guna-sea-land", "guna-island", "guna-forest"], "p-guna-yala"]);
