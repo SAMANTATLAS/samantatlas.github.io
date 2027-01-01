@@ -932,3 +932,10 @@ const BOOK_PAGES = [
   "la-haven-3",
 ];
 PAGES.forEach(p => (p.slides || []).forEach(s => { if (BOOK_PAGES.includes(s[0])) s[2] = "spread"; }));
+/* FULL PORTFOLIO PAGES. Left: the picture alone. Right: its whole page, shown as an open book. */
+const FULL_PAGES = {
+  "villabrasini-painting": "villabrasini-page",
+  "bath-section": "bath-page",
+  "bookcafe-section": "bookcafe-page",
+};
+PAGES.forEach(p => (p.slides || []).forEach(s => { if (FULL_PAGES[s[0]]) { s[0] = FULL_PAGES[s[0]]; s[2] = "spread"; } }));
