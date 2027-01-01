@@ -946,3 +946,70 @@ const GUNA = PAGES.find(p => p.id === "p-guna-yala");
 GUNA.cover = "guna-sea";
 [["panama-15", "panama-16", "Future: sea and shore, with notes."], ["panama-18", "panama-19", "Future: island, with notes."], ["panama-21", "panama-22", "Future: forest, with notes."]].forEach(([after, name, text]) => GUNA.slides.splice(GUNA.slides.findIndex(s => s[0] === after) + 1, 0, [name, text]));
 FEATURED.splice(3, 0, [["guna-sea-land", "guna-island", "guna-forest"], "p-guna-yala"]);
+const DOT = "#f8ae1b", HIGHLIGHT = "#f8ae1b";
+document.head.append(Object.assign(document.createElement("style"), { textContent: `::selection{background:${HIGHLIGHT};color:#000}` }));
+document.addEventListener("click", e => {
+  
+if (!e.detail) return;
+  
+const dot = document.createElement("div"), size = 44;
+  
+dot.style.cssText = `position:fixed;z-index:99;pointer-events:none;left:${e.clientX - size / 2}px;top:${e.clientY - size / 2}px;width:${size}px;height:${size}px;border-radius:50%;background:radial-gradient(circle closest-side,${DOT} 45%,${DOT}99 62%,${DOT}33 82%,transparent)`;
+  
+document.body.append(dot);
+  
+const still = matchMedia("(prefers-reduced-motion:reduce)").matches;
+  
+dot.animate([{ transform: still ? "none" : "scale(.3)", opacity: 1 }, { transform: still ? "none" : "scale(1)", opacity: 1, offset: .35 }, { transform: still ? "none" : "scale(1.25)", opacity: 0 }], { duration: 650, easing: "ease-out" }).onfinish = () => dot.remove();
+}, true);
+const turn = (target, step) => {
+  
+const show = target.closest(".show");
+  
+if (!show || !target.closest(".frame") || show.classList.contains("in")) return false;
+  
+const arrow = show.querySelector(`.ar[data-d="${step}"]`);
+  
+if (arrow && step) arrow.click();
+  
+return !!show.querySelector(".ar");
+};
+let sum = 0, last = 0, before = 0, turned = 0;
+document.addEventListener("wheel", e => {
+  
+const now = Date.now(), x = Math.abs(e.deltaX);
+  
+if (x <= Math.abs(e.deltaY) || !turn(e.target, 0)) return;
+  
+e.preventDefault();
+  
+if (now - last > 140 || turned && now - turned > 450 && x > before * 1.5 + 8) sum = turned = 0;
+  
+last = now; before = x;
+  
+if (turned) return;
+  
+sum += e.deltaX;
+  
+if (Math.abs(sum) > 50) { turned = now; turn(e.target, sum > 0 ? 1 : -1); }
+}, { passive: false });
+let finger = null;
+document.addEventListener("touchstart", e => { finger = e.touches.length === 1 ? e.touches[0] : null; }, { passive: true });
+document.addEventListener("touchend", e => {
+  
+if (!finger) return;
+  
+const x = e.changedTouches[0].clientX - finger.clientX, y = e.changedTouches[0].clientY - finger.clientY;
+  
+if (Math.abs(x) > 40 && Math.abs(x) > Math.abs(y) * 1.5) turn(finger.target, x < 0 ? 1 : -1);
+  
+finger = null;
+});
+document.addEventListener("click", e => {
+  
+const arrow = e.target.closest(".show .ar");
+  
+if (!arrow || matchMedia("(prefers-reduced-motion:reduce)").matches) return;
+  
+document.getElementById("wrap").animate([{ transform: `translateX(${arrow.dataset.d * 60}px)`, opacity: .2 }, { transform: "none", opacity: 1 }], { duration: 280, easing: "ease-out" });
+});
