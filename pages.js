@@ -1073,3 +1073,44 @@ document.addEventListener("click", e => {
   if (!arrow || matchMedia("(prefers-reduced-motion:reduce)").matches) return;
   document.getElementById("wrap").animate([{ transform: `translateX(${arrow.dataset.d * 60}px)`, opacity: .2 }, { transform: "none", opacity: 1 }], { duration: 280, easing: "ease-out" });
 });
+
+document.head.append(Object.assign(document.createElement("style"), { textContent: ".full, .lay, .ar, #num { -webkit-user-select: none; user-select: none }" }));
+let closedAt = -1000;
+document.addEventListener("close", () => { closedAt = performance.now(); }, true);
+document.addEventListener("mousedown", e => {
+  if (e.detail > 1 && (e.target.closest(".full, .lay, .show, button") || performance.now() - closedAt < 800)) e.preventDefault();
+});
+
+const ready = new Map();
+const fetchAhead = name => {
+  const slides = PAGES.find(p => p.id === location.hash.slice(1))?.slides;
+  if (!slides) return;
+  const i = Math.max(0, slides.findIndex(s => s[0] === name));
+  for (const step of [1, 2, -1, 3]) {
+    const next = slides[(i + step + slides.length) % slides.length][0];
+    if (ready.has(next)) continue;
+    const img = new Image();
+    img.fetchPriority = "high";
+    img.src = `img/pf-${next}.jpg`;
+    ready.set(next, img);
+  }
+};
+const settle = img => {
+  if (!img.matches("#pic, .full img")) return;
+  const name = img.getAttribute("src").match(/pf-(.*)\.jpg/)?.[1], done = () => {
+    if (!img.complete) return;
+    img.classList.remove("wait");
+    fetchAhead(name);
+  };
+  img.classList.toggle("wait", !img.complete);
+  img.complete ? done() : (img.onload = img.onerror = done);
+};
+new MutationObserver(list => list.forEach(m => {
+  if (m.type === "attributes") settle(m.target);
+  else m.addedNodes.forEach(n => n.querySelectorAll?.("#pic, .full img[src]").forEach(settle));
+})).observe(document.body, { subtree: true, childList: true, attributes: true, attributeFilter: ["src"] });
+document.head.append(Object.assign(document.createElement("style"), { textContent: `
+#pic, .full img { transition: opacity .15s }
+#pic.wait, .full img.wait { opacity: 0; transition: none }
+.show .frame:has(.wait)::after, .full:has(.wait)::after { content: ""; position: absolute; left: calc(50% - 9px); top: calc(50% - 9px); width: 18px; height: 18px; border-radius: 50%; background: ${DOT}; filter: blur(3px); opacity: 0; animation: waiting 1s .3s ease-in-out infinite alternate }
+@keyframes waiting { from { opacity: .2 } to { opacity: 1 } }` }));
