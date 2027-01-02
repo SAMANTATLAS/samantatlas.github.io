@@ -1114,3 +1114,6 @@ document.head.append(Object.assign(document.createElement("style"), { textConten
 #pic.wait, .full img.wait { opacity: 0; transition: none }
 .show .frame:has(.wait)::after, .full:has(.wait)::after { content: ""; position: absolute; left: calc(50% - 9px); top: calc(50% - 9px); width: 18px; height: 18px; border-radius: 50%; background: ${DOT}; filter: blur(3px); opacity: 0; animation: waiting 1s .3s ease-in-out infinite alternate }
 @keyframes waiting { from { opacity: .2 } to { opacity: 1 } }` }));
+for (const t of THEMES) t[3] = t[3].filter(id => id !== "unseen");
+for (const p of PAGES) p.see = p.see.filter(id => id !== "unseen");
+PAGES.splice(0, PAGES.length, ...PAGES.filter(p => p.id !== "unseen"));
